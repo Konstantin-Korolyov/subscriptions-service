@@ -51,12 +51,12 @@ func main() {
 
 	// Маршрутизация
 	r := mux.NewRouter()
+	r.HandleFunc("/subscriptions/total-cost", subHandler.GetTotalCost).Methods(http.MethodGet)
 	r.HandleFunc("/subscriptions", subHandler.Create).Methods(http.MethodPost)
+	r.HandleFunc("/subscriptions", subHandler.List).Methods(http.MethodGet)
 	r.HandleFunc("/subscriptions/{id}", subHandler.Get).Methods(http.MethodGet)
 	r.HandleFunc("/subscriptions/{id}", subHandler.Update).Methods(http.MethodPut)
 	r.HandleFunc("/subscriptions/{id}", subHandler.Delete).Methods(http.MethodDelete)
-	r.HandleFunc("/subscriptions", subHandler.List).Methods(http.MethodGet)
-	r.HandleFunc("/subscriptions/total-cost", subHandler.GetTotalCost).Methods(http.MethodGet)
 
 	// Swagger
 	r.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)

@@ -180,18 +180,25 @@ func (h *SubscriptionHandler) GetTotalCost(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	uidStr := query.Get("user_id")
+	h.logger.Info("Raw user_id from query: ", uidStr)
+	h.logger.Info("Length of user_id: ", len(uidStr))
+
 	var userID *uuid.UUID
-	if uidStr := query.Get("user_id"); uidStr != "" {
+	if uidStr != "" {
 		uid, err := uuid.Parse(uidStr)
 		if err != nil {
+			h.logger.WithError(err).Error("Failed to parse UUID")
 			http.Error(w, "invalid user_id UUID", http.StatusBadRequest)
 			return
 		}
 		userID = &uid
 	}
+
+	serviceNameStr := query.Get("service_name")
 	var serviceName *string
-	if sn := query.Get("service_name"); sn != "" {
-		serviceName = &sn
+	if serviceNameStr != "" {
+		serviceName = &serviceNameStr
 	}
 
 	total, err := h.service.GetTotalCost(r.Context(), userID, serviceName, start, end)
